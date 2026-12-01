@@ -1,0 +1,36 @@
+# Melvor save backups & sensitive data (never commit personal saves/tokens)
+/backups/
+*.sav
+*.bak
+*.tmp
+jwt.dat
+
+# Nix & direnv
+result
+result-*
+.direnv/
+
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+dist/
+build/
+*.egg-info/
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+
+# macOS, local env & machine-specific agent config
+.DS_Store
+.env
+.env.*
+.agents/
+.mcp.json
+.codex/
+
+# .NET bridge build artifacts & bridge uv lock
+bridge/**/bin/
+bridge/**/obj/
+bridge/uv.lock
+bridge/.venv/

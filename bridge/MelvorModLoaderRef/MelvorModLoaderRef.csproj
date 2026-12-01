@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>MelvorModLoader</AssemblyName>
+    <AssemblyVersion>0.1.0.0</AssemblyVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ProduceReferenceAssembly>true</ProduceReferenceAssembly>
+    <MelvorManagedDir Condition="'$(MelvorManagedDir)' == ''">$(MELVOR_MANAGED_DIR)</MelvorManagedDir>
+    <MelvorManagedDir Condition="'$(MelvorManagedDir)' == '' and Exists('$(HOME)/Library/Application Support/Steam/steamapps/common/Melvor Idle 2/Melvor2.app/Contents/Resources/data_GamesByMalcs.Melvor2_macos_arm64/GamesByMalcs.Melvor2.dll')">$(HOME)/Library/Application Support/Steam/steamapps/common/Melvor Idle 2/Melvor2.app/Contents/Resources/data_GamesByMalcs.Melvor2_macos_arm64</MelvorManagedDir>
+    <MelvorManagedDir Condition="'$(MelvorManagedDir)' == '' and Exists('C:\Program Files (x86)\Steam\steamapps\common\Melvor Idle 2\data_GamesByMalcs.Melvor2_windows_x86_64\GamesByMalcs.Melvor2.dll')">C:\Program Files (x86)\Steam\steamapps\common\Melvor Idle 2\data_GamesByMalcs.Melvor2_windows_x86_64</MelvorManagedDir>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(MelvorManagedDir)' != ''">
+    <Reference Include="GamesByMalcs.Melvor2">
+      <HintPath>$(MelvorManagedDir)/GamesByMalcs.Melvor2.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

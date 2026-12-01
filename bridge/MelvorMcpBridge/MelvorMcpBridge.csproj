@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <!-- Pass -p:MelvorManagedDir="/path/to/MelvorManaged" when building on a custom install -->
+    <MelvorManagedDir Condition="'$(MelvorManagedDir)' == ''">$(MELVOR_MANAGED_DIR)</MelvorManagedDir>
+    <MelvorManagedDir Condition="'$(MelvorManagedDir)' == '' and Exists('$(HOME)/Library/Application Support/Steam/steamapps/common/Melvor Idle 2/Melvor2.app/Contents/Resources/data_GamesByMalcs.Melvor2_macos_arm64/GamesByMalcs.Melvor2.dll')">$(HOME)/Library/Application Support/Steam/steamapps/common/Melvor Idle 2/Melvor2.app/Contents/Resources/data_GamesByMalcs.Melvor2_macos_arm64</MelvorManagedDir>
+    <MelvorManagedDir Condition="'$(MelvorManagedDir)' == '' and Exists('C:\Program Files (x86)\Steam\steamapps\common\Melvor Idle 2\data_GamesByMalcs.Melvor2_windows_x86_64\GamesByMalcs.Melvor2.dll')">C:\Program Files (x86)\Steam\steamapps\common\Melvor Idle 2\data_GamesByMalcs.Melvor2_windows_x86_64</MelvorManagedDir>
+    <_ResolvedMelvorModLoaderDll Condition="'$(MelvorModLoaderDll)' != '' and Exists('$(MelvorModLoaderDll)')">$(MelvorModLoaderDll)</_ResolvedMelvorModLoaderDll>
+    <_ResolvedMelvorModLoaderDll Condition="'$(_ResolvedMelvorModLoaderDll)' == '' and '$(MelvorManagedDir)' != '' and Exists('$(MelvorManagedDir)/MelvorModLoader.dll')">$(MelvorManagedDir)/MelvorModLoader.dll</_ResolvedMelvorModLoaderDll>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(MelvorManagedDir)' != ''">
+    <Reference Include="GodotSharp">
+      <HintPath>$(MelvorManagedDir)/GodotSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GamesByMalcs.Melvor2">
+      <HintPath>$(MelvorManagedDir)/GamesByMalcs.Melvor2.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(_ResolvedMelvorModLoaderDll)' != ''">
+    <Reference Include="MelvorModLoader">
+      <HintPath>$(_ResolvedMelvorModLoaderDll)</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(_ResolvedMelvorModLoaderDll)' == ''">
+    <ProjectReference Include="../MelvorModLoaderRef/MelvorModLoaderRef.csproj">
+      <Private>false</Private>
+      <ReferenceOutputAssembly>true</ReferenceOutputAssembly>
+    </ProjectReference>
+  </ItemGroup>
+</Project>
