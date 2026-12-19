@@ -43,7 +43,7 @@ jobs:
       - run: uv sync --frozen
       - name: Build standalone binary with PyInstaller
         run: |
-          uv run --with pyinstaller pyinstaller --onefile --clean --name melvor-mcp --collect-all mcp --collect-all pydantic --collect-all brotli src/melvor_mcp/__main__.py
+          uv run --with pyinstaller pyinstaller --onefile --clean --name melvor-mcp --exclude-module mcp.cli --collect-submodules mcp.server --collect-submodules mcp.shared --collect-submodules mcp.types --collect-all pydantic --collect-all brotli src/melvor_mcp/__main__.py
       - name: Smoke-test standalone binary over stdio
         shell: bash
         run: |
